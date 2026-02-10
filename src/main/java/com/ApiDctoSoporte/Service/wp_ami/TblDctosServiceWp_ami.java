@@ -96,5 +96,20 @@ public class TblDctosServiceWp_ami {
 		return lista;
 		
 	}
+	
+	
+	public Integer obtenerIdDctoNew(int idLocalCruce, int IdTipoOrdenCruce, int idOrdenCruce, int idDctoCruce) {
+		
+		Integer iddcto = tblDctosRepoWp_ami.obtenerIdDctoNew(idLocalCruce, IdTipoOrdenCruce, idOrdenCruce, idDctoCruce);
+		
+		return iddcto;
+	}
+	
+	public Integer obtenerIdTipoOrdenNew(int idLocalCruce, int IdTipoOrdenCruce, int idOrdenCruce, int idDctoCruce) {
+		
+		Integer idTipoOrden = tblDctosRepoWp_ami.obtenerIdTipoOrdenNew(idLocalCruce, IdTipoOrdenCruce, idOrdenCruce, idDctoCruce);
+		
+		return idTipoOrden;
+	}
 
 }

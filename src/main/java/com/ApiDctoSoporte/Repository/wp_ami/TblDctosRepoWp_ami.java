@@ -697,7 +697,7 @@ public interface TblDctosRepoWp_ami extends JpaRepository<TblDctosWp_ami, Intege
 	  
 	  @Modifying
 	  @Transactional
-	  @Query(value = "          INSERT INTO [dbo].[tblDctosOrdenesDetalle]       "          
+	  @Query(value = "          INSERT INTO [wp_ami].[dbo].[tblDctosOrdenesDetalle]       "          
 			  + "                     ([IDLOCAL]                            "          
 			  + "                     ,[IDTIPOORDEN]                        "          
 			  + "                     ,[IDORDEN]                            "          
@@ -807,7 +807,7 @@ public interface TblDctosRepoWp_ami extends JpaRepository<TblDctosWp_ami, Intege
 	  
 	  @Modifying
 	  @Transactional
-	  @Query(value = "          INSERT INTO [dbo].[tblDctosOrdenes]            "          
+	  @Query(value = "          INSERT INTO [wp_ami].[dbo].[tblDctosOrdenes]            "          
 			  + "                     ([IDLOCAL]                          "          
 			  + "                     ,[IDTIPOORDEN]                      "          
 			  + "                     ,[IDORDEN]                          "          
@@ -881,7 +881,7 @@ public interface TblDctosRepoWp_ami extends JpaRepository<TblDctosWp_ami, Intege
 	  
 	  @Modifying
 	  @Transactional
-	  @Query(value = "          INSERT INTO [dbo].[tblDctos]                    "          
+	  @Query(value = "          INSERT INTO [wp_ami].[dbo].[tblDctos]                    "          
 			  + "                     ([IDLOCAL]                           "          
 			  + "                     ,[IDTIPOORDEN]                       "          
 			  + "                     ,[IDORDEN]                           "          
@@ -955,13 +955,13 @@ public interface TblDctosRepoWp_ami extends JpaRepository<TblDctosWp_ami, Intege
 			  + "                ,[vrDsctoFcro]                            "          
 			  + "                ,[vrCostoMV]                              "          
 			  + "                ,[idLocalCruce]                           "          
-			  + "                ,[idTipoOrdenCruce]                       "          
-			  + "                ,[idDctoCruce]                            "          
+			  + "                ,?2 AS [idTipoOrdenCruce]                       "          
+			  + "                ,?4 AS [idDctoCruce]                            "          
 			  + "                ,[idPeriodo]                              "          
 			  + "                ,[idVendedor]                             "          
 			  + "                ,[vrImpoconsumo]                          "          
 			  + "                ,[vrCostoIND]                             "          
-			  + "                ,[idOrdenCruce]                           "          
+			  + "                ,?3 AS [idOrdenCruce]                           "          
 			  + "                ,[vrServicio]                             "          
 			  + "                ,[idFiscal]                               "          
 			  + "                ,[textoFiscal]                            "          
@@ -1035,5 +1035,27 @@ public interface TblDctosRepoWp_ami extends JpaRepository<TblDctosWp_ami, Intege
 			  + "            and idDcto = ?3                    ",
 	             nativeQuery = true)
 		  List<TblDctosDTO> obtenerDctoOriginal(int idLocal, int IdTipoOrden, int idDcto);
+	  
+	  
+	  
+	  @Query(value = "          SELECT idDcto                       "          
+			  + "          FROM [wp_ami].[dbo].[tblDctos]    "          
+			  + "          where idlocal = ?1                    "          
+			  + "          and idTipoOrdenCruce = ?2                  "          
+			  + "          and idOrdenCruce = ?3                       "
+			  + "          and idDctoCruce = ?4                       ",
+	             nativeQuery = true)
+		  Integer obtenerIdDctoNew(int idLocalCruce, int IdTipoOrdenCruce, int idOrdenCruce, int idDctoCruce);
+	  
+	  
+	  
+	  @Query(value = "          SELECT IDTIPOORDEN                      "          
+			  + "          FROM [wp_ami].[dbo].[tblDctos]    "          
+			  + "          where idlocal = ?1                    "          
+			  + "          and idTipoOrdenCruce = ?2                  "          
+			  + "          and idOrdenCruce = ?3                       "
+			  + "          and idDctoCruce = ?4                       ",
+	             nativeQuery = true)
+		  Integer obtenerIdTipoOrdenNew(int idLocalCruce, int IdTipoOrdenCruce, int idOrdenCruce, int idDctoCruce);
 
 }

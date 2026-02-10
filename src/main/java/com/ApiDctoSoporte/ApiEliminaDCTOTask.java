@@ -131,9 +131,14 @@ public class ApiEliminaDCTOTask  implements Runnable{
        	System.out.println("idOrdenOriginalComercial es " + idOrdenOriginalComercial);
        	
        	tblDctosRepoTicmov_invercolok.ingresaAjusteDctoSoporteDetalle(idLocal, idTipoOrden, idOrdenOriginalComercial); //tblDctosOrdenesDetalle 
+       	System.out.println("insert tblDctosOrdenesDetalle");
        	tblDctosRepoTicmov_invercolok.ingresaAjusteDctoSoporteOrdenes(idLocal, idTipoOrden, idOrdenOriginalComercial); //tblDctosOrdenes 
+       	System.out.println("insert tblDctosOrdenes");
        	tblDctosRepoTicmov_invercolok.ingresaAjusteDctoSoporteDctos(idLocal, idTipoOrden, idOrdenOriginalComercial, idDcto); //tblDctos
+       	System.out.println("insert tblDctos");
 
+       	idDctoNew = tblDctosServiceTicmov_invercolok.obtenerIdDctoNew(idLocal, idTipoOrden, idOrdenOriginalComercial, idDcto);
+        idTipoOrdenNew = tblDctosServiceTicmov_invercolok.obtenerIdTipoOrdenNew(idLocal, idTipoOrden, idOrdenOriginalComercial, idDcto);
        	 
             break;
         case "webpos":  	        	 	   
@@ -145,6 +150,9 @@ public class ApiEliminaDCTOTask  implements Runnable{
        	tblDctosRepoWp_ami.ingresaAjusteDctoSoporteDetalle(idLocal, idTipoOrden, idOrdenOriginalWebPos); //tblDctosOrdenesDetalle
        	tblDctosRepoWp_ami.ingresaAjusteDctoSoporteOrdenes(idLocal, idTipoOrden, idOrdenOriginalWebPos); //tblDctosOrdenes 
        	tblDctosRepoWp_ami.ingresaAjusteDctoSoporteDctos(idLocal, idTipoOrden, idOrdenOriginalWebPos, idDcto); //tblDctos
+       	
+       	idDctoNew = tblDctosServiceWp_ami.obtenerIdDctoNew(idLocal, idTipoOrden, idOrdenOriginalWebPos, idDcto);
+        idTipoOrdenNew = tblDctosServiceWp_ami.obtenerIdTipoOrdenNew(idLocal, idTipoOrden, idOrdenOriginalWebPos, idDcto);
 
            
             break;
@@ -157,7 +165,8 @@ public class ApiEliminaDCTOTask  implements Runnable{
         
         
         
-        
+		 System.err.println("idTipoOrdenNew es-> " + idTipoOrdenNew);
+		 System.err.println("idDctoNew es-> " + idDctoNew);
         
 
         //
@@ -630,6 +639,10 @@ public class ApiEliminaDCTOTask  implements Runnable{
 
             System.out.println(objDcto.toString());
         } catch (Exception ex) {
+        	
+        	ex.printStackTrace(); // imprime todo el stacktrace en consola
+            // o si quieres algo más controlado:
+            System.out.println("Error: " + ex.getMessage());
         }
 
         try {

@@ -745,7 +745,7 @@ public interface TblDctosRepoTicmov_invercolok extends JpaRepository<TblDctosTic
 	  
 	  @Modifying
 	  @Transactional
-	  @Query(value = "          INSERT INTO [dbo].[tblDctosOrdenesDetalle]                 "          
+	  @Query(value = "          INSERT INTO [ticmov_invercolok].[dbo].[tblDctosOrdenesDetalle]                 "          
 			  + "                     ([IDLOCAL]                                      "          
 			  + "                     ,[IDTIPOORDEN]                                  "          
 			  + "                     ,[IDORDEN]                                      "          
@@ -864,7 +864,7 @@ public interface TblDctosRepoTicmov_invercolok extends JpaRepository<TblDctosTic
 			  + "                ,[estadoReserva]                                     "          
 			  + "                ,[vrPago]                                            "          
 			  + "                ,[porcentajeRteFuente]                               "          
-			  + "            FROM [ticmov_invercolok].[dbo].[tblDctosOrdenesDetalle]  "          
+			  + "            FROM ticmov_invercolok.dbo.tblDctosOrdenesDetalle  "          
 			  + "            where idlocal = ?1                                        "          
 			  + "            and IDTIPOORDEN = ?2                                      "          
 			  + "            and IDORDEN = ?3                                          ", nativeQuery = true)
@@ -873,7 +873,7 @@ public interface TblDctosRepoTicmov_invercolok extends JpaRepository<TblDctosTic
 	  
 	  @Modifying
 	  @Transactional
-	  @Query(value = "           INSERT INTO [dbo].[tblDctosOrdenes]                 "          
+	  @Query(value = "           INSERT INTO [ticmov_invercolok].[dbo].[tblDctosOrdenes]                 "          
 			  + "                     ([IDLOCAL]                                "          
 			  + "                     ,[IDTIPOORDEN]                            "          
 			  + "                     ,[IDORDEN]                                "          
@@ -979,7 +979,7 @@ public interface TblDctosRepoTicmov_invercolok extends JpaRepository<TblDctosTic
 	  
 	  @Modifying
 	  @Transactional
-	  @Query(value = "          INSERT INTO [dbo].[tblDctos]                    "          
+	  @Query(value = "          INSERT INTO [ticmov_invercolok].[dbo].[tblDctos]                    "          
 			  + "                     ([IDLOCAL]                           "          
 			  + "                     ,[IDTIPOORDEN]                       "          
 			  + "                     ,[IDORDEN]                           "          
@@ -1058,13 +1058,13 @@ public interface TblDctosRepoTicmov_invercolok extends JpaRepository<TblDctosTic
 			  + "                ,[vrDsctoFcro]                            "          
 			  + "                ,[vrCostoMV]                              "          
 			  + "                ,[idLocalCruce]                           "          
-			  + "                ,[idTipoOrdenCruce]                       "          
-			  + "                ,[idDctoCruce]                            "          
+			  + "                ,?2 AS [idTipoOrdenCruce]                       "          
+			  + "                ,?4 AS [idDctoCruce]                            "          
 			  + "                ,[idPeriodo]                              "          
 			  + "                ,[idVendedor]                             "          
 			  + "                ,[vrImpoconsumo]                          "          
 			  + "                ,[vrCostoIND]                             "          
-			  + "                ,[idOrdenCruce]                           "          
+			  + "                ,?3  AS [idOrdenCruce]                           "          
 			  + "                ,[vrRteCree]                              "          
 			  + "                ,[vrImpoNalCo]                            "          
 			  + "                ,[vrCostoPacto]                           "          
@@ -1149,6 +1149,26 @@ public interface TblDctosRepoTicmov_invercolok extends JpaRepository<TblDctosTic
 		  List<TblDctosDTO> obtenerDctoOriginal(int idLocal, int IdTipoOrden, int idDcto);
 	  
 	  
+	  
+	  @Query(value = "          SELECT idDcto                       "          
+			  + "          FROM [ticmov_invercolok].[dbo].[tblDctos]    "          
+			  + "          where idlocal = ?1                    "          
+			  + "          and idTipoOrdenCruce = ?2                  "          
+			  + "          and idOrdenCruce = ?3                       "
+			  + "          and idDctoCruce = ?4                       ",
+	             nativeQuery = true)
+		  Integer obtenerIdDctoNew(int idLocalCruce, int IdTipoOrdenCruce, int idOrdenCruce, int idDctoCruce);
+	  
+	  
+	  
+	  @Query(value = "          SELECT IDTIPOORDEN                      "          
+			  + "          FROM [ticmov_invercolok].[dbo].[tblDctos]    "          
+			  + "          where idlocal = ?1                    "          
+			  + "          and idTipoOrdenCruce = ?2                  "          
+			  + "          and idOrdenCruce = ?3                       "
+			  + "          and idDctoCruce = ?4                       ",
+	             nativeQuery = true)
+		  Integer obtenerIdTipoOrdenNew(int idLocalCruce, int IdTipoOrdenCruce, int idOrdenCruce, int idDctoCruce);
 	  
 	  
 

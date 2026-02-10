@@ -104,5 +104,20 @@ public class TblDctosServiceTicmov_invercolok {
 		return lista;
 	}
 	
+	public Integer obtenerIdDctoNew(int idLocalCruce, int IdTipoOrdenCruce, int idOrdenCruce, int idDctoCruce) {
+		
+		Integer iddcto = tblDctosRepoTicmov_invercolok.obtenerIdDctoNew(idLocalCruce, IdTipoOrdenCruce, idOrdenCruce, idDctoCruce);
+		
+		return iddcto;
+	}
+	
+	public Integer obtenerIdTipoOrdenNew(int idLocalCruce, int IdTipoOrdenCruce, int idOrdenCruce, int idDctoCruce) {
+		
+		
+		Integer idtipoOrden = tblDctosRepoTicmov_invercolok.obtenerIdTipoOrdenNew(idLocalCruce, IdTipoOrdenCruce, idOrdenCruce, idDctoCruce);
+		
+		return idtipoOrden;
+	}
+	
 
 }

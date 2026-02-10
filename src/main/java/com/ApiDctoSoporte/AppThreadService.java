@@ -323,7 +323,7 @@ public class AppThreadService implements Runnable {
                                     System.out.println("respuesta esssss: " + respuesta);
                                     
 		    		                String message = "";
-		    		                String cuds = "";
+		    		                String cufe = "";
 		    		                
 		    		                if (respuesta != null) {
 		    		                  message = respuesta.get("message").toString();		    		   	            
@@ -333,7 +333,7 @@ public class AppThreadService implements Runnable {
 		    		                // Validamos si ya fue enviando antes
 		    		                if (message.contains("Este documento ya fue enviado anteriormente")) {
 		    		                	//Obtebemos el cune
-		    		                	cuds = respuesta.get("cuds").toString();	
+		    		                	cufe = respuesta.get("cufe").toString();	
 		    		                	xEnvioFE = xEnvioFE_cumplido;
 		    		                }else {
 		    		                	
@@ -344,7 +344,7 @@ public class AppThreadService implements Runnable {
 		    		                String Zip = "";
 		    		                           		    		                
 		    		                miHilo3.setIdDcto(xIdDcto); // iddcto   
-		    		                miHilo3.setCufe(cuds);
+		    		                miHilo3.setCufe(cufe);
 		    		                miHilo3.setQr(Qr);
 		    		                miHilo3.setZip(Zip);
 		    		                miHilo3.setEnvioFE(xEnvioFE); 
@@ -639,6 +639,8 @@ public class AppThreadService implements Runnable {
 		    		                if (respuesta != null) {
 		    		                  message = respuesta.get("message").toString();		    		   	            
 		    		                    
+		    		                //Obtebemos el cune
+		    		                 cuds = respuesta.get("cuds").toString();	
 		    		                }		    		                
 		    		                
 		    		                // Validamos si ya fue enviando antes
