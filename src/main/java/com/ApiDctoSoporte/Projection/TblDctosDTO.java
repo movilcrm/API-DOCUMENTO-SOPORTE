@@ -144,5 +144,7 @@ public interface TblDctosDTO {
     
     Double getVRVENTAUNITARIO();
     String getNombreTipoOrden();
+    
+    Double getPorcentajeRteIca();
 
 }

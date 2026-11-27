@@ -26,11 +26,11 @@ public static void main(String[] args) {
         String xSistema = args[3];
         String xTipo = args[4];
         
-//        int xIdLocal = 135;
-//        int xIdTipoOrden = 601;
-//        int xIdDcto = 402;
-//        String xSistema = "marketing";
-//        String xTipo = "ajuste";
+  //      int xIdLocal = 119;
+  //      int xIdTipoOrden = 601;
+  //     int xIdDcto = 30082;
+  //      String xSistema = "marketing";
+  //      String xTipo = "documento";
         
         
        // Ejecutamos la aplicación Spring y obtenemos el contexto

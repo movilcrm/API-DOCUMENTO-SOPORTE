@@ -405,6 +405,52 @@ public class ApiDCTOTask implements Runnable {
                objDcto.put("invoice_lines", arrInvoice_lines);
                
                
+               //RETENCIONES 
+               if ("marketing".equalsIgnoreCase(getSistema())) {
+            	   
+            	 //with_holding_tax_total
+                   org.json.JSONArray arrWith_holding_tax_total = new org.json.JSONArray();
+                   org.json.JSONObject objTax_ReteFuente = new org.json.JSONObject(); 
+                   org.json.JSONObject objTax_ReteIva = new org.json.JSONObject(); 
+                   org.json.JSONObject objTax_ReteIca = new org.json.JSONObject();
+                   
+                   //ReteFuente
+                   objTax_ReteFuente.put("tax_id", 6);
+                   objTax_ReteFuente.put("tax_amount", xDcto.getVrRteFuente());
+                   objTax_ReteFuente.put("percent", xDcto.getPorcentajeRteFuente());
+                   objTax_ReteFuente.put("taxable_amount", xDcto.getVrBase());
+                   
+                   arrWith_holding_tax_total.put(objTax_ReteFuente);
+                   
+                  //ReteIva
+                   objTax_ReteIva.put("tax_id", 5);
+                   objTax_ReteIva.put("tax_amount", xDcto.getVrRteIva());
+                   objTax_ReteIva.put("percent", xDcto.getPorcentajeRteIva());
+                   objTax_ReteIva.put("taxable_amount", xDcto.getVrBase());
+                   
+                   arrWith_holding_tax_total.put(objTax_ReteIva);
+                   
+                   
+                  //ReteIca
+                   objTax_ReteIca.put("tax_id", 7);
+                   objTax_ReteIca.put("tax_amount", xDcto.getVrRteIca());
+                   objTax_ReteIca.put("percent", xDcto.getPorcentajeRteIca());
+                   objTax_ReteIca.put("taxable_amount", xDcto.getVrBase());
+                   
+                   arrWith_holding_tax_total.put(objTax_ReteIca);
+                   
+                   
+                   
+                 //Agrega al JSON general
+                 objDcto.put("with_holding_tax_total", arrWith_holding_tax_total); 
+            	    
+               }
+               
+               
+              
+               
+               
+               
                //customer
                org.json.JSONObject objCustomer = new org.json.JSONObject();
                

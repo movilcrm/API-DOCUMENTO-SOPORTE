@@ -195,7 +195,10 @@ public class AppThreadService implements Runnable {
 	        	   
 	        	   System.out.println("Hola desde documento soporte");
                
-	              String urlNomina = "http://78.46.19.158/api/ubl2.1/support-document";
+	              //String urlNomina = "http://78.46.19.158/api/ubl2.1/support-document";
+	              
+	              //NUEVO-SERVIDOR
+	              String urlNomina = "http://157.90.83.152:81/api/ubl2.1/support-document";
 	               
 
 	                   // #1--Genera Json
